@@ -18,10 +18,10 @@
   --line:rgba(255,20,20,.4);
   --amber:#ffb020;
 }
- 
+
 *{ margin:0; padding:0; box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
- 
+
 body{
   background:var(--bg);
   color:var(--red);
@@ -31,9 +31,9 @@ body{
   position:relative;
   cursor:none;
 }
- 
+
 ::selection{ background:var(--red); color:#000; }
- 
+
 /* ============ custom cursor ============ */
 #cursor{
   position:fixed; width:26px; height:26px; z-index:9999; pointer-events:none;
@@ -41,12 +41,12 @@ body{
 }
 #cursor svg{ width:100%; height:100%; filter:drop-shadow(0 0 6px var(--red)); }
 #cursor.down{ transform:translate(-50%,-50%) scale(.7); }
- 
+
 /* ============ layered background ============ */
 canvas#matrix{ position:fixed; inset:0; z-index:-4; opacity:.28; }
 canvas#matrix2{ position:fixed; inset:0; z-index:-4; opacity:.1; }
 canvas#fx{ position:fixed; inset:0; z-index:40; pointer-events:none; }
- 
+
 body::before{
   content:""; position:fixed; inset:0; z-index:-2;
   background:
@@ -54,7 +54,7 @@ body::before{
     radial-gradient(ellipse at 50% 110%, rgba(0,0,0,.95), transparent 70%);
   pointer-events:none;
 }
- 
+
 #scanlines{
   position:fixed; inset:0; z-index:70; pointer-events:none;
   background:
@@ -63,17 +63,17 @@ body::before{
   background-size:100% 3px, 3px 100%;
   mix-blend-mode:overlay;
 }
- 
+
 #noise{
   position:fixed; inset:0; z-index:69; pointer-events:none; opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
- 
+
 #glitch-flash{
   position:fixed; inset:0; z-index:80; pointer-events:none;
   background:var(--red); opacity:0; mix-blend-mode:screen;
 }
- 
+
 /* screen shake */
 .shake{ animation:shake .32s cubic-bezier(.36,.07,.19,.97) both; }
 @keyframes shake{
@@ -82,13 +82,13 @@ body::before{
   30%,50%,70%{ transform:translate3d(-4px,2px,0); }
   40%,60%{ transform:translate3d(4px,-2px,0); }
 }
- 
+
 /* ============ layout ============ */
 .stage{
   display:flex; align-items:center; justify-content:center;
   min-height:100vh; padding:40px 16px; position:relative; z-index:10;
 }
- 
+
 .term{
   width:100%; max-width:560px;
   border:1px solid var(--line);
@@ -102,7 +102,7 @@ body::before{
   60%{ opacity:1; transform:scaleY(1.02); }
   100%{ opacity:1; transform:scaleY(1); }
 }
- 
+
 .term-bar{
   display:flex; align-items:center; gap:8px;
   padding:9px 14px; border-bottom:1px solid var(--line);
@@ -113,18 +113,18 @@ body::before{
 .dot.y{ background:#ffb020; box-shadow:0 0 8px #ffb020; }
 .dot.g{ background:#2bff6b; box-shadow:0 0 8px #2bff6b; }
 .term-bar span{ margin-left:auto; opacity:.7; letter-spacing:.04em; }
- 
+
 .term-body{ padding:26px 22px 22px; }
- 
+
 .boot-log{
   font-family:'Share Tech Mono', monospace; font-size:.72rem;
   color:var(--red-dim); line-height:1.7; margin-bottom:18px; min-height:70px;
 }
 .boot-log .ok{ color:var(--red); }
 .boot-log .cursor-blink{ display:inline-block; width:7px; background:var(--red); animation:blink 1s step-end infinite; }
- 
+
 .id-row{ display:flex; align-items:center; gap:18px; margin-bottom:18px; }
- 
+
 .avatar-wrap{ position:relative; width:104px; height:104px; flex:0 0 auto; }
 .avatar-ring{
   position:absolute; inset:-10px; border:1px dashed var(--line); border-radius:50%;
@@ -135,7 +135,7 @@ body::before{
   box-shadow:0 0 22px var(--red-glow);
 }
 .avatar img{ width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); }
- 
+
 .id-text{ flex:1; min-width:0; }
 .glitch-title{
   font-size:clamp(1.9rem,7vw,2.6rem); font-weight:800; text-transform:uppercase;
@@ -146,22 +146,22 @@ body::before{
 }
 .glitch-title::before{ color:var(--red); left:2px; animation:glitchTop 4.5s infinite linear; }
 .glitch-title::after{ color:#22e0ff; left:-2px; animation:glitchBot 5.5s infinite linear; }
- 
+
 .status-line{
   margin-top:8px; font-family:'Share Tech Mono', monospace; font-size:.72rem;
   color:var(--amber); display:flex; align-items:center; gap:6px;
 }
 .status-line::before{ content:"●"; animation:blink 1.2s infinite; }
- 
+
 .stat-strip{
   display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:18px;
   font-family:'Share Tech Mono', monospace; font-size:.64rem; color:var(--red-dim);
 }
 .stat-strip div{ border:1px solid var(--line); padding:6px 4px; text-align:center; }
 .stat-strip b{ display:block; color:var(--red); font-size:.85rem; margin-top:2px; }
- 
+
 .menu{ display:flex; flex-direction:column; gap:2px; border-top:1px solid var(--line); }
- 
+
 .mline{
   position:relative; display:flex; align-items:center; gap:10px;
   padding:12px 8px; text-decoration:none; color:var(--red-soft);
@@ -181,10 +181,10 @@ body::before{
 .mline:hover::before{ width:100%; }
 .mline:hover .arrow{ opacity:1; transform:translateX(0); }
 .mline:active{ transform:scale(.98); }
- 
+
 .mline.special .label{ color:var(--amber); }
 .mline.donate .label{ color:#ffd54a; font-weight:700; }
- 
+
 .player{
   margin-top:20px; border-top:1px solid var(--line); padding-top:16px;
 }
@@ -200,7 +200,7 @@ body::before{
 .eq i:nth-child(3){animation-delay:.24s;} .eq i:nth-child(4){animation-delay:.06s;}
 .eq i:nth-child(5){animation-delay:.3s;} .eq i:nth-child(6){animation-delay:.18s;}
 .eq i:nth-child(7){animation-delay:.36s;} .eq i:nth-child(8){animation-delay:.1s;}
- 
+
 .play-btn{
   width:100%; background:transparent; border:1px solid var(--red); color:var(--red);
   font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.05em;
@@ -215,12 +215,12 @@ body::before{
 .play-btn.active{ color:#000; }
 .play-btn.active::before{ transform:scaleX(1); }
 .play-btn:active{ transform:scale(.97); }
- 
+
 footer{
   text-align:center; margin-top:18px; font-family:'Share Tech Mono', monospace;
   font-size:.6rem; color:var(--red-dim); letter-spacing:.05em;
 }
- 
+
 @keyframes spin{ to{ transform:rotate(360deg); } }
 @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.15;} }
 @keyframes bars{ 0%,100%{ height:15%; } 50%{ height:100%; } }
@@ -236,17 +236,17 @@ footer{
   93%{ clip-path:inset(5% 0 75% 0); transform:translate(-3px,-1px); }
   96%{ clip-path:inset(40% 0 30% 0); transform:translate(2px,0); }
 }
- 
+
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 @media (hover:none){ body{ cursor:auto; } #cursor{ display:none; } .mline{ cursor:pointer; } .play-btn{ cursor:pointer; } }
- 
+
 a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
 </style>
 </head>
 <body>
- 
+
 <canvas id="matrix"></canvas>
 <canvas id="matrix2"></canvas>
 <canvas id="fx"></canvas>
@@ -254,7 +254,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
 <div id="noise"></div>
 <div id="glitch-flash"></div>
 <div id="cursor"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#ff1414" stroke-width="1.4"/><line x1="13" y1="0" x2="13" y2="7" stroke="#ff1414" stroke-width="1.4"/><line x1="13" y1="19" x2="13" y2="26" stroke="#ff1414" stroke-width="1.4"/><line x1="0" y1="13" x2="7" y2="13" stroke="#ff1414" stroke-width="1.4"/><line x1="19" y1="13" x2="26" y2="13" stroke="#ff1414" stroke-width="1.4"/></svg></div>
- 
+
 <div class="stage">
   <div class="term" id="term">
     <div class="term-bar">
@@ -262,9 +262,9 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
       <span>root@deritmzx: ~ [ENCRYPTED]</span>
     </div>
     <div class="term-body">
- 
+
       <div class="boot-log" id="bootLog"></div>
- 
+
       <div class="id-row">
         <div class="avatar-wrap">
           <div class="avatar-ring"></div>
@@ -277,13 +277,13 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
           <div class="status-line">ACCESS GRANTED // GRADE 10 // THAILAND</div>
         </div>
       </div>
- 
+
       <div class="stat-strip">
         <div>PING<b id="statPing">--ms</b></div>
         <div>UPTIME<b id="statUp">00:00:00</b></div>
         <div>NODES<b id="statNodes">--</b></div>
       </div>
- 
+
       <nav class="menu">
         <a class="mline" data-scr href="https://instagram.com/ducky5.jpeg" target="_blank" rel="noopener">
           <span class="idx">01</span><span class="label">Instagram</span><span class="arrow">▸</span>
@@ -291,20 +291,23 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
         <a class="mline" data-scr href="https://www.roblox.com/users/8183436850/profile" target="_blank" rel="noopener">
           <span class="idx">02</span><span class="label">Roblox Profile</span><span class="arrow">▸</span>
         </a>
-        <a class="mline" data-scr href="https://discordapp.com/users/848073028474765332" target="_blank" rel="noopener">
-          <span class="idx">03</span><span class="label">Discord Protocol</span><span class="arrow">▸</span>
+        <a class="mline" data-scr href="https://www.roblox.com/users/10852113424/profile" target="_blank" rel="noopener">
+          <span class="idx">03</span><span class="label">Roblox Profile 2</span><span class="arrow">▸</span>
         </a>
-        <a class="mline special" data-scr href="https://www.roblox.com/share?code=79672312e0d6a14e8d545163d40be5e1&type=Server" target="_blank" rel="noopener">
-          <span class="idx">04</span><span class="label">TSB Server</span><span class="arrow">▸</span>
+        <a class="mline" data-scr href="https://discordapp.com/users/848073028474765332" target="_blank" rel="noopener">
+          <span class="idx">04</span><span class="label">Discord Protocol</span><span class="arrow">▸</span>
+        </a>
+        <a class="mline special" data-scr href="https://www.roblox.com/share?code=76835a903d290d4ba68ce75769893121&type=Server" target="_blank" rel="noopener">
+          <span class="idx">05</span><span class="label">TSB Server</span><span class="arrow">▸</span>
         </a>
         <a class="mline special" data-scr href="https://www.roblox.com/share?code=0d8cefa1f410574aaa839b2d1edae0bc&type=Server" target="_blank" rel="noopener">
-          <span class="idx">05</span><span class="label">Sailor Piece 🔥</span><span class="arrow">▸</span>
+          <span class="idx">06</span><span class="label">Sailor Piece 🔥</span><span class="arrow">▸</span>
         </a>
         <a class="mline donate" data-scr href="https://easydonate.app/fxlzry_" target="_blank" rel="noopener">
-          <span class="idx">06</span><span class="label">Donate / Support</span><span class="arrow">▸</span>
+          <span class="idx">07</span><span class="label">Donate / Support</span><span class="arrow">▸</span>
         </a>
       </nav>
- 
+
       <div class="player">
         <div class="player-head">
           <span>&gt; EXECUTE_AUDIO_FILE.mp3</span>
@@ -315,12 +318,12 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--red); outline-off
           <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
         </audio>
       </div>
- 
+
       <footer>SESSION SECURE // DO NOT DISCONNECT</footer>
     </div>
   </div>
 </div>
- 
+
 <script>
 /* ================= boot log typewriter ================= */
 const bootLines = [
@@ -346,7 +349,7 @@ const bootEl = document.getElementById('bootLog');
   c.innerHTML = '&nbsp;';
   bootEl.appendChild(c);
 })();
- 
+
 /* ================= matrix rain (dual layer) ================= */
 function makeMatrix(id, fontSize, speedDiv, color){
   const canvas = document.getElementById(id);
@@ -380,7 +383,7 @@ const drawA = makeMatrix('matrix', 15, 1, '#ff1414');
 const drawB = makeMatrix('matrix2', 22, 2, '#ff9d9d');
 function loopMatrix(){ drawA(); drawB(); requestAnimationFrame(loopMatrix); }
 loopMatrix();
- 
+
 /* ================= custom cursor ================= */
 const cursor = document.getElementById('cursor');
 let mx=innerWidth/2, my=innerHeight/2, cx=mx, cy=my;
@@ -392,16 +395,16 @@ addEventListener('mouseup', ()=>cursor.classList.remove('down'));
   cursor.style.left = cx+'px'; cursor.style.top = cy+'px';
   requestAnimationFrame(cursorLoop);
 })();
- 
+
 /* ================= fx canvas: trail + click bursts + shockwaves ================= */
 const fx = document.getElementById('fx');
 const fctx = fx.getContext('2d');
 function fxResize(){ fx.width = innerWidth; fx.height = innerHeight; }
 fxResize(); addEventListener('resize', fxResize);
- 
+
 let particles = [];
 let rings = [];
- 
+
 function spawnTrail(x,y){
   if (Math.random() > 0.55) return;
   particles.push({x,y,vx:(Math.random()-.5)*0.6,vy:(Math.random()-.5)*0.6,life:1,size:Math.random()*2+1,trail:true});
@@ -415,10 +418,10 @@ function spawnBurst(x,y){
   }
   rings.push({x,y,r:2,alpha:1});
 }
- 
+
 function fxLoop(){
   fctx.clearRect(0,0,fx.width,fx.height);
- 
+
   particles.forEach(p=>{
     p.x += p.vx; p.y += p.vy;
     p.vx *= p.trail?0.94:0.92; p.vy *= p.trail?0.94:0.92;
@@ -433,7 +436,7 @@ function fxLoop(){
   });
   fctx.shadowBlur = 0;
   particles = particles.filter(p=>p.life>0);
- 
+
   rings.forEach(r=>{
     r.r += 3.2; r.alpha -= 0.035;
     if (r.alpha > 0){
@@ -447,11 +450,11 @@ function fxLoop(){
   });
   fctx.globalAlpha = 1;
   rings = rings.filter(r=>r.alpha>0);
- 
+
   requestAnimationFrame(fxLoop);
 }
 fxLoop();
- 
+
 /* ================= web audio click beep ================= */
 let actx;
 function beep(freq=880, dur=0.06, type='square', vol=0.05){
@@ -467,7 +470,7 @@ function beep(freq=880, dur=0.06, type='square', vol=0.05){
     o.stop(actx.currentTime + dur);
   }catch(e){}
 }
- 
+
 /* ================= global click impact: shake + flash + burst + beep ================= */
 const body = document.body;
 const flash = document.getElementById('glitch-flash');
@@ -483,7 +486,7 @@ function impact(x,y, big){
   beep(big ? 220 : 660, big ? .09 : .05, big ? 'sawtooth' : 'square', big ? .07 : .04);
 }
 addEventListener('pointerdown', e=> impact(e.clientX, e.clientY, false));
- 
+
 /* ================= random ambient glitch bursts ================= */
 setInterval(()=>{
   if (Math.random() < 0.5){
@@ -494,7 +497,7 @@ setInterval(()=>{
     setTimeout(()=>{ document.getElementById('term').style.transform = 'translate(0,0)'; }, 90);
   }
 }, 2600);
- 
+
 /* ================= text scramble on hover ================= */
 const scrambleChars = "!<>-_\\/[]{}—=+*^?#01";
 function scramble(el){
@@ -519,7 +522,7 @@ document.querySelectorAll('.mline').forEach(link=>{
   const label = link.querySelector('.label');
   link.addEventListener('mouseenter', ()=>{ scramble(label); beep(1200,.03,'sine',.025); });
 });
- 
+
 /* ================= fake live stats ================= */
 const statPing = document.getElementById('statPing');
 const statNodes = document.getElementById('statNodes');
@@ -527,7 +530,7 @@ const statUp = document.getElementById('statUp');
 setInterval(()=>{ statPing.textContent = (12 + Math.floor(Math.random()*40)) + 'ms'; }, 1400);
 setInterval(()=>{ statNodes.textContent = (3 + Math.floor(Math.random()*9)); }, 2000);
 statPing.textContent = '18ms'; statNodes.textContent = '6';
- 
+
 const startTime = Date.now();
 setInterval(()=>{
   const s = Math.floor((Date.now()-startTime)/1000);
@@ -536,7 +539,7 @@ setInterval(()=>{
   const ss = String(s%60).padStart(2,'0');
   statUp.textContent = `${hh}:${mm}:${ss}`;
 }, 1000);
- 
+
 /* ================= audio control ================= */
 const audio = document.getElementById('bgMusic');
 const btn = document.getElementById('audioControl');
@@ -555,6 +558,6 @@ btn.addEventListener('click', ()=>{
   }
 });
 </script>
- 
+
 </body>
 </html>
